@@ -1,0 +1,6 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}Cloud Vault{% endblock %}</title><link rel="stylesheet" href="{% static 'vault/style.css' %}"></head>
+<body><header class="top"><a class="brand" href="{% url 'dashboard' %}"><span class="logo" aria-hidden="true">◇</span>Cloud<span>Vault</span></a><span class="tag">LOCAL DEMO</span>{% if user.is_authenticated %}<span class="account">{{ user.username }}</span><form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="secondary">Sign out</button></form>{% endif %}</header>
+<main>{% for message in messages %}<p role="status" class="message {{ message.tags }}">{{ message }}</p>{% endfor %}{% block body %}{% endblock %}</main>
+<footer>Cloud Vault · Educational reconstruction · File contents encrypted at rest</footer>
+</body></html>
